@@ -19,22 +19,23 @@ export const photo = (file: string, width: number, height: number, alt: string):
 
 export const site = {
   // ---------- Business ----------
-  businessName: "Cisneros Decorative Concrete", // brief said "Cisneros Decorative Epoxy" — confirm with client
-  serviceArea: "{{SERVICE_AREA}}", // e.g. "Kern County & surrounding areas" — never a single city
-  phoneDisplay: "(661) 390-0034", // {{PHONE}} — from the client's website
+  // Facts below come from the client's own website (cisneroscustomcoatings.com).
+  businessName: "Cisneros Decorative Concrete", // matches the site's footer
+  serviceArea: "Kern, Tulare & Kings Counties", // counties from the site's "Service Area" list — never a single city
+  phoneDisplay: "(661) 390-0034", // main number on the site (garage pages also show (661) 516-7199 — likely a tracking line)
   phoneHref: "tel:+16613900034",
   phoneE164: "+1-661-390-0034",
-  cslbNumber: "1027106", // {{CSLB_NUMBER}} — from the client's website; confirm still current
-  leadEmailDisplay: "{{LEAD_EMAIL}}", // shown on the Privacy page for deletion requests; real inbox goes in env LEAD_EMAIL
+  cslbNumber: "1027106", // confirm still current
+  leadEmailDisplay: "contact@cisnerosdecorativeconcrete.com", // shown on the Privacy page; the inbox that RECEIVES leads goes in env LEAD_EMAIL
 
-  // ---------- Facts (placeholders only — fill with real values) ----------
-  installTime: "{{INSTALL_TIME}}", // [confirm] e.g. "1–2 days"
-  cureTime: "{{CURE_TIME}}", // [confirm] e.g. "24–72 hours"
-  warranty: "{{WARRANTY}}", // [confirm]
-  years: "{{YEARS}}",
-  googleRating: "{{GOOGLE_RATING}}",
-  reviewCount: "{{REVIEW_COUNT}}",
-  googleReviewsUrl: "{{GOOGLE_REVIEWS_URL}}", // full https:// link to the Google reviews
+  // ---------- Facts ----------
+  installTime: "1 day", // site: "1-day garage flooring" (polyaspartic)
+  cureTime: "24 hours", // site FAQ: polyaspartic "turn around time is just 24 hours"
+  warranty: "10-year", // site: polyaspartic garage floor "guaranteed to last at least 10 years"
+  years: "15+", // site: "15+ years experience"
+  googleRating: "4.9", // shown on the site — verify against the live Google Business Profile
+  reviewCount: "", // {{REVIEW_COUNT}} not on the site; leave "" to show "Google rating" without a count
+  googleReviewsUrl: "https://g.page/cisneros-decorative-concrete/", // Google profile link from the site
 
   // ---------- Look ----------
   /** {{BRAND_ACCENT}} — buttons only. Button text is #111827 so it passes WCAG AA on this orange. */
@@ -46,7 +47,7 @@ export const site = {
   route: "/garage-epoxy",
   /** Paid-traffic page: keep true (noindex). */
   noindex: true,
-  privacyLastUpdated: "{{PRIVACY_UPDATED}}", // e.g. "January 5, 2027"
+  privacyLastUpdated: "December 10, 2026",
 
   // ---------- Images (null = grey "Photo needed" box) ----------
   logo: photo("logo.jpg", 800, 173, "Cisneros Decorative Concrete"),
@@ -70,20 +71,20 @@ export const site = {
   // ---------- Copy ----------
   hero: {
     h1: "Your Garage Floor, Finished Like a Showroom",
-    sub: "Chip-resistant, hot-tire-resistant, easy to clean.", // + " Installed in {installTime}." [confirm]
+    sub: "Chip-resistant, hot-tire-resistant, easy to clean.", // + " Installed in {installTime}."
   },
 
   garageSizes: ["1-car", "2-car", "3-car+"] as const,
 
   whyLast: [
     { icon: "tire", text: "Resists hot-tire pickup, chips, oil and chemical stains" },
-    { icon: "sun", text: "UV-stable topcoat that won't yellow" }, // [confirm]
+    { icon: "sun", text: "UV-stable topcoat that won't yellow" }, // site: "UV resistant to discoloration and yellowing"
     { icon: "drop", text: "Wipes clean with a mop and hose" },
     { icon: "grind", text: "Diamond-ground prep, not a DIY roll-on kit" },
   ] as const,
 
   finishes: [
-    { key: "flake", name: "Flake", line: "Textured, hides dirt, our most popular." }, // [confirm "most popular"]
+    { key: "flake", name: "Flake", line: "Textured and slip-resistant. Hides dust and dirt." }, // "most popular" removed: not stated on the client's site
     { key: "metallic", name: "Metallic", line: "Glossy, one-of-a-kind swirl look." },
     { key: "solid", name: "Solid Color", line: "Clean, simple, one even color." },
   ] as const,
@@ -98,12 +99,12 @@ export const site = {
 };
 
 export const faqs = [
-  { q: "How long does installation take?", a: `Most garages take ${site.installTime}.` }, // [confirm]
-  { q: "How long before I can drive on it?", a: `About ${site.cureTime}. We'll confirm the time for your floor.` }, // [confirm]
+  { q: "How long does installation take?", a: `Most garages take ${site.installTime} with our polyaspartic system.` },
+  { q: "How long before I can drive on it?", a: `About ${site.cureTime}. We'll confirm the time for your floor.` },
   { q: "Will it peel or lift?", a: "Not with proper prep. We diamond-grind the slab so the coating bonds into the concrete." },
   { q: "How much does it cost?", a: "It depends on garage size and slab condition. We give you a free on-site quote." },
-  { q: "Do you fix cracks first?", a: "Yes. Cracks and pits are repaired before coating." }, // [confirm]
-  { q: "Is there a warranty?", a: `Yes: ${site.warranty}.` }, // [confirm]
+  { q: "Do you fix cracks first?", a: "Yes. After grinding, we fill holes and cracks with a resin paste before coating." }, // from the site's process
+  { q: "Is there a warranty?", a: `Yes. Our polyaspartic garage floors are guaranteed to last at least 10 years.` },
 ];
 
 export const metaTitle = `Garage Floor Epoxy Coating | ${site.businessName}`;

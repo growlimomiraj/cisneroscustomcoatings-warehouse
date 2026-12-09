@@ -48,9 +48,9 @@ export function Hero() {
 /* ---------- 3. Trust strip ---------- */
 export function TrustStrip() {
   const items = [
-    { big: `★ ${site.googleRating}`, small: `Google (${site.reviewCount} reviews)` },
+    { big: `★ ${site.googleRating}`, small: site.reviewCount ? `Google (${site.reviewCount} reviews)` : "Google rating" },
     { big: "Licensed", small: "& Insured" },
-    { big: site.years, small: "Years in business" },
+    { big: site.years, small: "Years of experience" },
     { big: site.warranty, small: "Warranty" },
   ];
   return (
@@ -142,7 +142,7 @@ export function HowItWorks() {
   const steps = [
     { t: "Free quote", d: "We measure and check your slab." },
     { t: "Prep & install", d: "Grind, repair, coat." },
-    { t: `Park on it in ${site.cureTime}`, d: "Your new floor is ready to use." }, // [confirm]
+    { t: `Park on it in ${site.cureTime}`, d: "Your new floor is ready to use." },
   ];
   return (
     <section className="border-y border-line bg-soft">
