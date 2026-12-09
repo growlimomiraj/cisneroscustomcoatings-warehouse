@@ -7,6 +7,8 @@ import type { NextConfig } from "next";
  */
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // ~4 KB of Tailwind CSS goes inside the HTML: no render-blocking stylesheet request for first-time Ads visitors.
+  experimental: { inlineCss: true },
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [70, 75],
