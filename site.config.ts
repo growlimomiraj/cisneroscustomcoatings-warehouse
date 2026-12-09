@@ -51,16 +51,19 @@ export const site = {
   // ---------- Images (null = grey "Photo needed" box) ----------
   logo: photo("logo.jpg", 800, 173, "Cisneros Decorative Concrete"),
   images: {
-    hero: null as ImageAsset, // {{HERO_IMAGE}} finished flake-epoxy garage floor, ~1600×1000, < 200 KB
+    // Photos below are the client's own project photos, taken from their current website.
+    hero: photo("garage-hero.jpg", 1200, 900, "Finished blue-gray flake epoxy floor in a garage with gray walls and white cabinets"),
+    // "After" photos are real finished garages. The client's site has no matching "before" shot of
+    // the SAME garage, so the before slots stay empty — ask the client for true before/after pairs.
     beforeAfter: [
-      { before: null as ImageAsset, after: null as ImageAsset, caption: "{{BA_1_CAPTION}}" }, // {{BA_1_BEFORE}} / {{BA_1_AFTER}}
-      { before: null as ImageAsset, after: null as ImageAsset, caption: "{{BA_2_CAPTION}}" }, // {{BA_2_BEFORE}} / {{BA_2_AFTER}}
-      { before: null as ImageAsset, after: null as ImageAsset, caption: "{{BA_3_CAPTION}}" }, // {{BA_3_BEFORE}} / {{BA_3_AFTER}}
+      { before: null as ImageAsset, after: photo("garage-after-1.jpg", 800, 600, "Cookies and Cream flake epoxy floor in a large garage with white cabinets"), caption: "Cookies & Cream flake finish" }, // {{BA_1_BEFORE}}
+      { before: null as ImageAsset, after: photo("garage-after-2.jpg", 800, 600, "Light flake epoxy garage floor with a high-gloss finish"), caption: "Hunter flake finish" }, // {{BA_2_BEFORE}}
+      { before: null as ImageAsset, after: photo("garage-after-3.jpg", 800, 600, "Nightfall gray flake epoxy floor in a new garage"), caption: "Nightfall flake finish" }, // {{BA_3_BEFORE}}
     ],
     finishes: {
-      flake: null as ImageAsset, // {{FINISH_FLAKE}}
-      metallic: null as ImageAsset, // {{FINISH_METALLIC}}
-      solid: null as ImageAsset, // {{FINISH_SOLID}}
+      flake: photo("finish-flake.jpg", 900, 675, "Close view of a Domino flake epoxy garage floor"),
+      metallic: photo("finish-metallic.jpg", 675, 900, "White and black pearl metallic epoxy floor with a marble look"),
+      solid: photo("finish-solid.jpg", 900, 675, "Medium gray solid-color epoxy garage floor"),
     },
   },
 
