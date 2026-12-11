@@ -57,7 +57,7 @@ export function Hero() {
       ) : null}
       <div className={`${wrap} relative grid gap-10 py-12 md:py-20 lg:grid-cols-[1.12fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-14`}>
         <div className="text-paper lg:col-start-1 lg:row-start-1">
-          <div className="animate-hero mb-4">
+          <div className="animate-hero">
             {hasReviewsUrl ? (
               <a
                 href={site.googleReviewsUrl}
@@ -72,10 +72,6 @@ export function Hero() {
                 {ratingBadgeContent}
               </div>
             )}
-          </div>
-          <div className="animate-hero inline-flex items-center gap-2 rounded-full border border-paper/20 bg-paper/10 px-3.5 py-1.5 text-[13px] font-medium tracking-[0.04em] text-paper/95">
-            <span className="h-2 w-2 rounded-full bg-[#f0a46d]" aria-hidden="true" />
-            {site.installTime} Polyaspartic Installation · CSLB #{site.cslbNumber}
           </div>
           <h1 className="animate-hero-delay-1 text-display mt-5 text-paper">
             {site.hero.h1}
