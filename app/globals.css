@@ -26,7 +26,7 @@ body {
   line-height: 1.55;
 }
 
-/* No motion of any kind */
+/* No motion of any kind (except the horizontal reviews marquee) */
 *,
 *::before,
 *::after {
@@ -35,9 +35,37 @@ body {
   scroll-behavior: auto !important;
 }
 
-summary::-webkit-details-marker { display: none; }
-summary { list-style: none; cursor: pointer; }
-details[open] .faq-sign { transform: rotate(45deg); }
+@keyframes reviews-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.reviews-marquee-track {
+  animation: reviews-marquee 12s linear infinite !important;
+  will-change: transform;
+}
+
+.reviews-marquee-track:hover {
+  animation-play-state: paused !important;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details[open] .faq-sign {
+  transform: rotate(45deg);
+}
 
 :focus-visible {
   outline: 3px solid #111827;

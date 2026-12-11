@@ -33,9 +33,9 @@ export const site = {
   cureTime: "24 hours", // site FAQ: polyaspartic "turn around time is just 24 hours"
   warranty: "10-year", // site: polyaspartic garage floor "guaranteed to last at least 10 years"
   years: "15+", // site: "15+ years experience"
-  googleRating: "4.9", // shown on the site — verify against the live Google Business Profile
-  reviewCount: "", // {{REVIEW_COUNT}} not on the site; leave "" to show "Google rating" without a count
-  googleReviewsUrl: "https://g.page/cisneros-decorative-concrete/", // Google profile link from the site
+  googleRating: "4.9",
+  reviewCount: "278",
+  googleReviewsUrl: "https://maps.app.goo.gl/i49VZU9kyQJDNoTb6",
 
   // ---------- Look ----------
   /** {{BRAND_ACCENT}} — buttons only. Button text is #111827 so it passes WCAG AA on this orange. */
@@ -88,9 +88,36 @@ export const site = {
   ] as const,
 
   reviews: [
-    { name: "REPLACE WITH REAL GOOGLE REVIEW", area: "{{AREA}}", quote: "REPLACE WITH REAL GOOGLE REVIEW — 2–3 line quote from the client's Google reviews." },
-    { name: "REPLACE WITH REAL GOOGLE REVIEW", area: "{{AREA}}", quote: "REPLACE WITH REAL GOOGLE REVIEW — 2–3 line quote from the client's Google reviews." },
-    { name: "REPLACE WITH REAL GOOGLE REVIEW", area: "{{AREA}}", quote: "REPLACE WITH REAL GOOGLE REVIEW — 2–3 line quote from the client's Google reviews." },
+    {
+      name: "Ton Dar",
+      area: "Google Review",
+      quote: "We absolutely love how our garage floor turned out! It looks beautiful, and it completely transformed the space. The team was wonderful to work with and genuinely cared about making sure we were happy.",
+    },
+    {
+      name: "Marc Obenshain",
+      area: "Google Review",
+      quote: "The Cisneros crew did an awesome job on my garage floor! The floor is beautiful and the price was very competitive. They showed up on time and left the site perfectly clean when they were done.",
+    },
+    {
+      name: "Marcus Escobedo",
+      area: "Google Review",
+      quote: "The job was done in a day and my garage floors came out better than I expected. Everybody was professional and what you would ask for in a contractor doing anything to your house.",
+    },
+    {
+      name: "Brad Rice",
+      area: "Google Review",
+      quote: "Luis Cisneros was professional from the start, came out quickly, gave me a very fair quote, and thoroughly explained the entire process. The finished epoxy coating looks fantastic.",
+    },
+    {
+      name: "Tiffany Thorpe",
+      area: "Google Review",
+      quote: "We just bought our first home and wanted our garage floors done — they did an excellent job! Our floors are absolutely beautiful. I wouldn't have picked anyone else!",
+    },
+    {
+      name: "Jordan Boyer",
+      area: "Google Review",
+      quote: "They transformed my dull, cracked garage floor into a stunning, durable masterpiece. The team was courteous, efficient, and left the work area clean. Exceeded my expectations!",
+    },
   ],
 
   finalCta: "Ready for a garage floor you're proud of?",
