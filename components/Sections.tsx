@@ -128,25 +128,83 @@ export function Hero() {
 }
 
 /* ---------- 3. Trust strip ---------- */
+function StatIcon({ kind }: { kind: "star" | "shield" | "award" | "warranty" }) {
+  const cls = "h-5 w-5";
+  if (kind === "star") {
+    return <StarIcon className={cls} />;
+  }
+  if (kind === "shield") {
+    return (
+      <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+    );
+  }
+  if (kind === "award") {
+    return (
+      <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="8" r="6" />
+        <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+      </svg>
+    );
+  }
+  return (
+    <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d="M12 2 4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z" />
+      <path d="M12 8v4l2.5 2.5" />
+    </svg>
+  );
+}
+
 export function TrustStrip() {
   const items = [
-    { big: `★ ${site.googleRating}`, small: site.reviewCount ? `Google (${site.reviewCount} reviews)` : "Google rating" },
-    { big: "Licensed", small: `& Insured · #${site.cslbNumber}` },
-    { big: site.years, small: "Years of experience" },
-    { big: site.warranty, small: "Guaranteed warranty" },
+    {
+      icon: "star" as const,
+      big: `${site.googleRating} / 5`,
+      small: site.reviewCount ? `${site.reviewCount} Google Reviews` : "Google Rating",
+    },
+    {
+      icon: "shield" as const,
+      big: "Licensed",
+      small: `& Insured · #${site.cslbNumber}`,
+    },
+    {
+      icon: "award" as const,
+      big: `${site.years} Years`,
+      small: "Local Experience",
+    },
+    {
+      icon: "warranty" as const,
+      big: site.warranty,
+      small: "Guaranteed Warranty",
+    },
   ];
+
   return (
-    <section aria-label="Why homeowners trust us" className="border-b border-line bg-white">
+    <section aria-label="Why homeowners trust us" className="relative border-y border-white/10 bg-[#1c1c1c] text-white">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-500/50 to-transparent" aria-hidden="true" />
       <ul className={`${wrap} grid grid-cols-2 md:grid-cols-4`}>
         {items.map((t, i) => (
           <li
             key={i}
             data-reveal=""
             style={revealDelay(i * 70)}
-            className={`px-3 py-6 text-center transition-colors duration-200 hover:bg-soft ${i % 2 ? "border-l border-line" : ""} ${i > 1 ? "border-t border-line md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}
+            className={`group flex flex-col items-center justify-center gap-2.5 px-3 py-6 text-center transition-colors duration-200 hover:bg-white/[0.04] sm:flex-row sm:text-left ${
+              i % 2 ? "border-l border-white/10" : ""
+            } ${i > 1 ? "border-t border-white/10 md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}
           >
-            <span className="block break-words text-xl font-extrabold text-[#b45309] md:text-2xl">{t.big}</span>
-            <span className="mt-0.5 block text-sm font-medium text-muted">{t.small}</span>
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400 ring-1 ring-amber-400/25 transition-transform duration-200 group-hover:scale-105">
+              <StatIcon kind={t.icon} />
+            </span>
+            <div className="min-w-0">
+              <span className="block break-words text-xl font-extrabold tracking-tight text-white md:text-2xl">
+                {t.big}
+              </span>
+              <span className="block text-xs font-medium text-white/70 sm:text-sm">
+                {t.small}
+              </span>
+            </div>
           </li>
         ))}
       </ul>
