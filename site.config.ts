@@ -54,12 +54,10 @@ export const site = {
   images: {
     // Photos below are the client's own project photos, taken from their current website.
     hero: photo("garage-hero.jpg", 1200, 900, "Finished blue-gray flake epoxy floor in a garage with gray walls and white cabinets"),
-    // "After" photos are real finished garages. The client's site has no matching "before" shot of
-    // the SAME garage, so the before slots stay empty — ask the client for true before/after pairs.
     beforeAfter: [
-      { before: null as ImageAsset, after: photo("garage-after-1.jpg", 800, 600, "Cookies and Cream flake epoxy floor in a large garage with white cabinets"), caption: "Cookies & Cream flake finish" }, // {{BA_1_BEFORE}}
-      { before: null as ImageAsset, after: photo("garage-after-2.jpg", 800, 600, "Light flake epoxy garage floor with a high-gloss finish"), caption: "Hunter flake finish" }, // {{BA_2_BEFORE}}
-      { before: null as ImageAsset, after: photo("garage-after-3.jpg", 800, 600, "Nightfall gray flake epoxy floor in a new garage"), caption: "Nightfall flake finish" }, // {{BA_3_BEFORE}}
+      { before: photo("garage-before-1.jpg", 800, 600, "Bare stained concrete floor in a large garage with white cabinets before epoxy coating"), after: photo("garage-after-1.jpg", 800, 600, "Cookies and Cream flake epoxy floor in a large garage with white cabinets"), caption: "Cookies & Cream flake finish" },
+      { before: photo("garage-before-2.jpg", 800, 600, "Worn bare concrete garage floor with oil stains before epoxy coating"), after: photo("garage-after-2.jpg", 800, 600, "Light flake epoxy garage floor with a high-gloss finish"), caption: "Hunter flake finish" },
+      { before: photo("garage-before-3.jpg", 800, 600, "Unfinished raw concrete garage slab before epoxy coating"), after: photo("garage-after-3.jpg", 800, 600, "Nightfall gray flake epoxy floor in a new garage"), caption: "Nightfall flake finish" },
     ],
     finishes: {
       flake: photo("finish-flake.jpg", 900, 675, "Close view of a Domino flake epoxy garage floor"),
