@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { site } from "@/site.config";
-import { CallLink, btnPrimary } from "./ui";
+import { CallLink } from "./ui";
 
 /** Sticky dark header: logo left, quick anchor links on desktop, click-to-call right. */
 export default function Header({ showCall = true }: { showCall?: boolean }) {
@@ -32,11 +32,20 @@ export default function Header({ showCall = true }: { showCall?: boolean }) {
         </nav>
 
         {showCall ? (
-          <CallLink
-            location="header"
-            label={site.phoneDisplay}
-            className={`${btnPrimary} whitespace-nowrap px-3.5 text-sm sm:px-5 sm:text-base`}
-          />
+          <div className="flex items-center gap-3">
+            <a
+              href={site.phoneHref}
+              data-location="header_phone_text"
+              className="hidden text-sm font-bold text-white/90 transition-colors duration-200 hover:text-amber-400 lg:inline"
+            >
+              {site.phoneDisplay}
+            </a>
+            <CallLink
+              location="header"
+              label="Call Now"
+              className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#b45309] px-4 text-sm font-bold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#c25e0c] hover:shadow-md active:translate-y-0 sm:px-5 sm:text-base"
+            />
+          </div>
         ) : null}
       </div>
     </header>
