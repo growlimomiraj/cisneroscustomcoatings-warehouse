@@ -2,11 +2,11 @@ import Image from "next/image";
 import type { ImageAsset } from "@/site.config";
 import { site } from "@/site.config";
 
-/** Buttons: accent background with #111827 text (AA contrast); secondary is white with a 1px border. */
+/** Buttons: accent background with #111827 text (AA contrast); secondary is white with a crisp border. */
 export const btnPrimary =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accent px-5 text-base font-bold text-ink-strong";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent px-5 text-base font-bold text-ink-strong shadow-sm transition duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:translate-y-0";
 export const btnSecondary =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-ink bg-white px-5 text-base font-bold text-ink";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-ink/20 bg-white px-5 text-base font-bold text-ink shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-ink/40 hover:bg-soft hover:shadow-md active:translate-y-0";
 
 export function PhoneIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -34,7 +34,7 @@ export function CallLink({ location, label = "Call Now", className = btnPrimary 
   );
 }
 
-/** Fixed-ratio photo box: next/image (lazy by default) or a grey "Photo needed" placeholder. Never shifts layout. */
+/** Fixed-ratio photo box: next/image (lazy by default) with smooth zoom-on-hover inside a `group`. */
 export function Photo({
   img,
   placeholder,
@@ -49,9 +49,17 @@ export function Photo({
   className?: string;
 }) {
   return (
-    <div className={`relative w-full overflow-hidden rounded-md border border-line bg-soft ${aspect} ${className}`}>
+    <div className={`relative w-full overflow-hidden rounded-lg border border-line bg-soft ${aspect} ${className}`}>
       {img ? (
-        <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes={sizes} quality={70} className="h-full w-full object-cover" />
+        <Image
+          src={img.src}
+          alt={img.alt}
+          width={img.width}
+          height={img.height}
+          sizes={sizes}
+          quality={75}
+          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+        />
       ) : (
         <div role="img" aria-label={`Photo placeholder: ${placeholder}`} className="flex h-full w-full items-center justify-center p-3 text-center text-sm font-semibold text-muted">
           Photo needed: {placeholder}

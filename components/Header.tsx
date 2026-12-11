@@ -2,12 +2,12 @@ import Image from "next/image";
 import { site } from "@/site.config";
 import { CallLink, btnPrimary } from "./ui";
 
-/** Logo left, click-to-call right. Bar color matches the logo's own background (#232323). */
+/** Sticky dark header: logo left, quick anchor links on desktop, click-to-call right. */
 export default function Header({ showCall = true }: { showCall?: boolean }) {
   return (
-    <header className="bg-[#232323]">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#232323]/95 backdrop-blur-md shadow-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
-        <a href={site.route} className="shrink-0">
+        <a href={site.route} className="shrink-0 transition-opacity duration-200 hover:opacity-90">
           {site.logo ? (
             <Image
               src={site.logo.src}
@@ -23,11 +23,19 @@ export default function Header({ showCall = true }: { showCall?: boolean }) {
             <span className="text-lg font-bold text-white">{site.businessName}</span>
           )}
         </a>
+
+        <nav aria-label="Page sections" className="hidden items-center gap-6 text-sm font-semibold text-white/80 md:flex">
+          <a href="#before-after" className="transition-colors duration-200 hover:text-white">Before &amp; After</a>
+          <a href="#finishes" className="transition-colors duration-200 hover:text-white">Finishes</a>
+          <a href="#reviews" className="transition-colors duration-200 hover:text-white">Reviews</a>
+          <a href="#faq" className="transition-colors duration-200 hover:text-white">FAQ</a>
+        </nav>
+
         {showCall ? (
           <CallLink
             location="header"
             label={site.phoneDisplay}
-            className={`${btnPrimary} whitespace-nowrap px-3 text-sm sm:px-5 sm:text-base`}
+            className={`${btnPrimary} whitespace-nowrap px-3.5 text-sm sm:px-5 sm:text-base`}
           />
         ) : null}
       </div>
