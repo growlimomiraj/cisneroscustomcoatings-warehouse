@@ -278,12 +278,20 @@ export function Reviews() {
     <section className={`${wrap} py-12 md:py-16`}>
       <h2 className={h2}>What Homeowners Say</h2>
       <div className="mt-6 grid gap-4 md:grid-cols-3">
-        {site.reviews.slice(0, 3).map((r, i) => (
-          <figure key={i} className="rounded-md border border-line p-5">
-            <p className="text-lg tracking-widest text-ink" aria-label="5 out of 5 stars">★★★★★</p>
-            <blockquote className="mt-2 text-ink">&ldquo;{r.quote}&rdquo;</blockquote>
+        {site.reviews.slice(3, 6).map((r, i) => (
+          <figure key={i} className="rounded-md border border-line bg-white p-5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-0.5 text-[#f59e0b]" aria-label="5 out of 5 stars">
+                {[0, 1, 2, 3, 4].map((s) => (
+                  <StarIcon key={s} />
+                ))}
+              </span>
+              <GoogleGIcon className="h-4 w-4 shrink-0" />
+            </div>
+            <blockquote className="mt-3 text-ink">&ldquo;{r.quote}&rdquo;</blockquote>
             <figcaption className="mt-3 text-sm">
-              <span className="font-bold">{r.name}</span> <span className="text-muted">· {r.area}</span>
+              <span className="font-bold text-ink-strong">{r.name}</span>{" "}
+              <span className="text-muted">· {r.area}</span>
             </figcaption>
           </figure>
         ))}

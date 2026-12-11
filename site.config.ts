@@ -90,32 +90,32 @@ export const site = {
   reviews: [
     {
       name: "Ton Dar",
-      area: "Google Review",
+      area: "Google Review · 4 weeks ago",
       quote: "We absolutely love how our garage floor turned out! It looks beautiful, and it completely transformed the space. The team was wonderful to work with and genuinely cared about making sure we were happy.",
     },
     {
       name: "Marc Obenshain",
-      area: "Google Review",
+      area: "Google Review · 2 months ago",
       quote: "The Cisneros crew did an awesome job on my garage floor! The floor is beautiful and the price was very competitive. They showed up on time and left the site perfectly clean when they were done.",
     },
     {
       name: "Marcus Escobedo",
-      area: "Google Review",
+      area: "Google Review · 8 months ago",
       quote: "The job was done in a day and my garage floors came out better than I expected. Everybody was professional and what you would ask for in a contractor doing anything to your house.",
     },
     {
       name: "Brad Rice",
-      area: "Google Review",
+      area: "Google Review · 6 months ago",
       quote: "Luis Cisneros was professional from the start, came out quickly, gave me a very fair quote, and thoroughly explained the entire process. The finished epoxy coating looks fantastic.",
     },
     {
       name: "Tiffany Thorpe",
-      area: "Google Review",
+      area: "Google Review · 1 year ago",
       quote: "We just bought our first home and wanted our garage floors done — they did an excellent job! Our floors are absolutely beautiful. I wouldn't have picked anyone else!",
     },
     {
       name: "Jordan Boyer",
-      area: "Google Review",
+      area: "Google Review · 2 years ago",
       quote: "They transformed my dull, cracked garage floor into a stunning, durable masterpiece. The team was courteous, efficient, and left the work area clean. Exceeded my expectations!",
     },
   ],
