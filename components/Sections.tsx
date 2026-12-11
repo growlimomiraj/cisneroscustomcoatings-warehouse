@@ -5,11 +5,10 @@ import QuoteForm from "./QuoteForm";
 import { CallLink, CheckIcon, Photo, btnPrimary } from "./ui";
 
 const wrap = "mx-auto max-w-6xl px-4";
-const eyebrow = "text-xs font-extrabold uppercase tracking-[0.14em] text-[#b45309]";
-const h2 = "mt-1.5 text-2xl font-extrabold tracking-tight text-ink-strong md:text-4xl";
+const eyebrow = "text-[13px] font-semibold uppercase tracking-[0.08em] text-signal";
 const revealDelay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
-/* ---------- 2. Hero ---------- */
+/* ---------- Icons ---------- */
 function GoogleGIcon({ className = "h-5 w-5 shrink-0" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -29,13 +28,14 @@ function StarIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
+/* ---------- 2. Hero ---------- */
 export function Hero() {
   const img = site.images.hero;
   const hasReviewsUrl = site.googleReviewsUrl.startsWith("http");
   const ratingBadgeContent = (
     <>
       <GoogleGIcon />
-      <span className="text-base font-extrabold text-ink-strong">{site.googleRating}</span>
+      <span className="text-base font-bold text-ink">{site.googleRating}</span>
       <span className="flex items-center gap-0.5 text-[#f59e0b]" aria-label={`${site.googleRating} out of 5 stars`}>
         {[0, 1, 2, 3, 4].map((i) => (
           <StarIcon key={i} />
@@ -48,23 +48,23 @@ export function Hero() {
   );
 
   return (
-    <section className="relative overflow-hidden bg-[#232323]">
+    <section className="relative overflow-hidden bg-[#0e1a2b]">
       {img ? (
         <>
           <Image src={img.src} alt={img.alt} fill preload fetchPriority="high" sizes="100vw" quality={75} className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/65 to-black/45" aria-hidden="true" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0e1a2b]/92 via-[#0e1a2b]/78 to-[#0e1a2b]/52" aria-hidden="true" />
         </>
       ) : null}
-      <div className={`${wrap} relative grid gap-8 py-10 md:py-16 lg:grid-cols-[1.12fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-12`}>
-        <div className="text-white lg:col-start-1 lg:row-start-1">
-          <div className="animate-hero inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white/95 backdrop-blur-sm">
-            <span className="h-2 w-2 rounded-full bg-amber-400" aria-hidden="true" />
+      <div className={`${wrap} relative grid gap-10 py-12 md:py-20 lg:grid-cols-[1.12fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-14`}>
+        <div className="text-paper lg:col-start-1 lg:row-start-1">
+          <div className="animate-hero inline-flex items-center gap-2 rounded-full border border-paper/20 bg-paper/10 px-3.5 py-1.5 text-[13px] font-medium tracking-[0.04em] text-paper/95">
+            <span className="h-2 w-2 rounded-full bg-[#f0a46d]" aria-hidden="true" />
             {site.installTime} Polyaspartic Installation · CSLB #{site.cslbNumber}
           </div>
-          <h1 className="animate-hero-delay-1 mt-4 text-[2.1rem] font-extrabold leading-[1.1] tracking-tight md:text-5xl">
+          <h1 className="animate-hero-delay-1 text-display mt-5 text-paper">
             {site.hero.h1}
           </h1>
-          <p className="animate-hero-delay-2 mt-4 max-w-xl text-lg text-white/90 md:text-xl">
+          <p className="animate-hero-delay-2 mt-5 max-w-xl text-lg leading-[1.55] text-[#d5dce6] md:text-xl">
             {site.hero.sub} Installed in {site.installTime}.
           </p>
         </div>
@@ -73,15 +73,15 @@ export function Hero() {
           <QuoteForm />
         </div>
 
-        <div className="animate-hero-delay-3 space-y-6 lg:col-start-1 lg:row-start-2">
-          <ul className="space-y-2.5 text-white">
+        <div className="animate-hero-delay-3 space-y-7 lg:col-start-1 lg:row-start-2">
+          <ul className="space-y-3 text-paper/95">
             {[
               "Free on-site quote",
               `Licensed & insured (CSLB #${site.cslbNumber})`,
               `Serving ${site.serviceArea}`,
             ].map((b) => (
-              <li key={b} className="flex items-center gap-2.5 font-semibold">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500/25 text-amber-400">
+              <li key={b} className="flex items-center gap-3 text-[15px] font-medium">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#f0a46d]/20 text-[#f0a46d]">
                   <CheckIcon className="h-3.5 w-3.5" />
                 </span>
                 {b}
@@ -94,11 +94,11 @@ export function Hero() {
               <CallLink
                 location="hero"
                 label="Call Now"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#b45309] px-6 text-base font-bold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-[#c25e0c] hover:shadow-xl active:translate-y-0"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-signal px-6 text-[15px] font-semibold text-white shadow-[inset_0_-1px_0_rgb(0_0_0/0.15)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#964008] hover:shadow-lg active:translate-y-0"
               />
               <a
                 href="#quote"
-                className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/75 bg-black/40 px-6 text-base font-bold text-white backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white/15 active:translate-y-0"
+                className="inline-flex min-h-12 items-center justify-center rounded-[10px] border border-paper/50 bg-[#0e1a2b]/55 px-6 text-[15px] font-semibold text-paper transition duration-200 hover:-translate-y-0.5 hover:border-paper hover:bg-paper/10 active:translate-y-0"
               >
                 Get Quote
               </a>
@@ -110,12 +110,12 @@ export function Hero() {
                   href={site.googleReviewsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-xl bg-white px-4 py-2.5 text-ink shadow-lg transition duration-200 hover:-translate-y-0.5 hover:shadow-xl"
+                  className="inline-flex items-center gap-2.5 rounded-xl border border-line bg-surface px-4 py-2.5 text-ink shadow-md transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
                 >
                   {ratingBadgeContent}
                 </a>
               ) : (
-                <div className="inline-flex items-center gap-2.5 rounded-xl bg-white px-4 py-2.5 text-ink shadow-lg">
+                <div className="inline-flex items-center gap-2.5 rounded-xl border border-line bg-surface px-4 py-2.5 text-ink shadow-md">
                   {ratingBadgeContent}
                 </div>
               )}
@@ -127,12 +127,10 @@ export function Hero() {
   );
 }
 
-/* ---------- 3. Trust strip ---------- */
+/* ---------- 3. Trust strip (Deep Ink Stat Bar) ---------- */
 function StatIcon({ kind }: { kind: "star" | "shield" | "award" | "warranty" }) {
   const cls = "h-5 w-5";
-  if (kind === "star") {
-    return <StarIcon className={cls} />;
-  }
+  if (kind === "star") return <StarIcon className={cls} />;
   if (kind === "shield") {
     return (
       <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
@@ -159,49 +157,32 @@ function StatIcon({ kind }: { kind: "star" | "shield" | "award" | "warranty" }) 
 
 export function TrustStrip() {
   const items = [
-    {
-      icon: "star" as const,
-      big: `${site.googleRating} / 5`,
-      small: site.reviewCount ? `${site.reviewCount} Google Reviews` : "Google Rating",
-    },
-    {
-      icon: "shield" as const,
-      big: "Licensed",
-      small: `& Insured · #${site.cslbNumber}`,
-    },
-    {
-      icon: "award" as const,
-      big: `${site.years} Years`,
-      small: "Local Experience",
-    },
-    {
-      icon: "warranty" as const,
-      big: site.warranty,
-      small: "Guaranteed Warranty",
-    },
+    { icon: "star" as const, big: `${site.googleRating} / 5`, small: site.reviewCount ? `${site.reviewCount} Google Reviews` : "Google Rating" },
+    { icon: "shield" as const, big: "Licensed", small: `& Insured · #${site.cslbNumber}` },
+    { icon: "award" as const, big: `${site.years} Years`, small: "Local Experience" },
+    { icon: "warranty" as const, big: site.warranty, small: "Guaranteed Warranty" },
   ];
 
   return (
-    <section aria-label="Why homeowners trust us" className="relative border-y border-white/10 bg-[#1c1c1c] text-white">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-500/50 to-transparent" aria-hidden="true" />
+    <section aria-label="Why homeowners trust us" className="relative border-y border-white/10 bg-[#0e1a2b] text-paper">
       <ul className={`${wrap} grid grid-cols-2 md:grid-cols-4`}>
         {items.map((t, i) => (
           <li
             key={i}
             data-reveal=""
             style={revealDelay(i * 70)}
-            className={`group flex flex-col items-center justify-center gap-2.5 px-3 py-6 text-center transition-colors duration-200 hover:bg-white/[0.04] sm:flex-row sm:text-left ${
+            className={`group flex flex-col items-center justify-center gap-3 px-3 py-6 text-center transition-colors duration-200 hover:bg-white/[0.03] sm:flex-row sm:text-left ${
               i % 2 ? "border-l border-white/10" : ""
             } ${i > 1 ? "border-t border-white/10 md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400 ring-1 ring-amber-400/25 transition-transform duration-200 group-hover:scale-105">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f0a46d]/15 text-[#f0a46d] ring-1 ring-[#f0a46d]/30 transition-transform duration-200 group-hover:scale-105">
               <StatIcon kind={t.icon} />
             </span>
             <div className="min-w-0">
-              <span className="block break-words text-xl font-extrabold tracking-tight text-white md:text-2xl">
+              <span className="block break-words font-display text-xl font-semibold tracking-tight text-paper md:text-2xl">
                 {t.big}
               </span>
-              <span className="block text-xs font-medium text-white/70 sm:text-sm">
+              <span className="block text-xs font-medium text-[#b8c2cf] sm:text-sm">
                 {t.small}
               </span>
             </div>
@@ -212,17 +193,17 @@ export function TrustStrip() {
   );
 }
 
-/* ---------- 3b. Reviews marquee ---------- */
+/* ---------- 3b. Reviews marquee (Warm Parchment Band) ---------- */
 export function ReviewsMarquee() {
   const items = [...site.reviews, ...site.reviews];
   return (
-    <section aria-label="Customer reviews" className="reviews-marquee-mask overflow-hidden border-b border-line bg-soft py-6">
+    <section aria-label="Customer reviews" className="reviews-marquee-mask overflow-hidden border-b border-line bg-sunken py-6">
       <div className="reviews-marquee-track flex w-max gap-4 px-2">
         {items.map((r, i) => (
           <figure
             key={i}
             aria-hidden={i >= site.reviews.length ? "true" : undefined}
-            className="w-[320px] shrink-0 rounded-xl border border-line bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md sm:w-[360px]"
+            className="hover-editorial w-[320px] shrink-0 rounded-2xl border border-line bg-surface p-5 sm:w-[360px]"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="flex items-center gap-0.5 text-[#f59e0b]" aria-label="5 out of 5 stars">
@@ -232,9 +213,9 @@ export function ReviewsMarquee() {
               </span>
               <GoogleGIcon className="h-4 w-4 shrink-0" />
             </div>
-            <blockquote className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-ink">&ldquo;{r.quote}&rdquo;</blockquote>
+            <blockquote className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink">&ldquo;{r.quote}&rdquo;</blockquote>
             <figcaption className="mt-3 text-xs">
-              <span className="font-bold text-ink-strong">{r.name}</span>{" "}
+              <span className="font-semibold text-ink">{r.name}</span>{" "}
               <span className="text-muted">· {r.area}</span>
             </figcaption>
           </figure>
@@ -244,48 +225,50 @@ export function ReviewsMarquee() {
   );
 }
 
-/* ---------- 4. Before & after ---------- */
+/* ---------- 4. Before & after (Warm Paper Band) ---------- */
 export function BeforeAfter() {
   return (
-    <section id="before-after" className={`${wrap} py-14 md:py-20`}>
-      <div data-reveal="">
-        <p className={eyebrow}>Real Transformations</p>
-        <h2 className={h2}>See the Difference</h2>
-        <p className="mt-2 max-w-2xl text-base text-muted">
-          From stained, dusty concrete to a bright, showroom-grade floor in {site.installTime}.
-        </p>
-      </div>
-      <div className="mt-8 grid gap-6 lg:grid-cols-3">
-        {site.images.beforeAfter.map((p, i) => (
-          <figure
-            key={i}
-            data-reveal=""
-            style={revealDelay(i * 100)}
-            className="rounded-xl border border-line bg-white p-3.5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
-          >
-            <div className="grid grid-cols-2 gap-2.5">
-              {(["before", "after"] as const).map((k) => (
-                <div key={k} className="group relative">
-                  <Photo img={p[k]} placeholder={`${k === "before" ? "Before" : "After"} ${i + 1}`} sizes="(min-width: 1024px) 180px, 50vw" aspect="aspect-square" />
-                  <span
-                    className={`pointer-events-none absolute left-2 top-2 rounded-md px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider shadow-sm ${
-                      k === "before" ? "bg-black/75 text-white" : "bg-[#b45309] text-white"
-                    }`}
-                  >
-                    {k === "before" ? "Before" : "After"}
-                  </span>
-                </div>
-              ))}
-            </div>
-            <figcaption className="mt-3 text-sm font-semibold text-ink">{p.caption}</figcaption>
-          </figure>
-        ))}
+    <section id="before-after" className="bg-paper py-16 md:py-24">
+      <div className={wrap}>
+        <div data-reveal="">
+          <p className={eyebrow}>Real Transformations</p>
+          <h2 className="text-h2 mt-2 text-ink">See the Difference</h2>
+          <p className="mt-3 max-w-2xl text-base text-muted">
+            From stained, dusty concrete to a bright, showroom-grade floor in {site.installTime}.
+          </p>
+        </div>
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          {site.images.beforeAfter.map((p, i) => (
+            <figure
+              key={i}
+              data-reveal=""
+              style={revealDelay(i * 100)}
+              className="hover-editorial rounded-2xl border border-line bg-surface p-4"
+            >
+              <div className="grid grid-cols-2 gap-2.5">
+                {(["before", "after"] as const).map((k) => (
+                  <div key={k} className="group relative">
+                    <Photo img={p[k]} placeholder={`${k === "before" ? "Before" : "After"} ${i + 1}`} sizes="(min-width: 1024px) 180px, 50vw" aspect="aspect-square" />
+                    <span
+                      className={`pointer-events-none absolute left-2 top-2 rounded-md px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${
+                        k === "before" ? "bg-[#0e1a2b]/85 text-paper" : "bg-signal text-white"
+                      }`}
+                    >
+                      {k === "before" ? "Before" : "After"}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <figcaption className="mt-3.5 text-sm font-medium text-ink">{p.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
-/* ---------- 5. Why our floors last ---------- */
+/* ---------- 5. Why our floors last (Warm Parchment Band) ---------- */
 const icons: Record<string, React.ReactNode> = {
   tire: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.5" /></>,
   sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>,
@@ -295,21 +278,21 @@ const icons: Record<string, React.ReactNode> = {
 
 export function WhyLast() {
   return (
-    <section className="border-y border-line bg-soft">
-      <div className={`${wrap} py-14 md:py-20`}>
+    <section className="border-y border-line bg-sunken py-16 md:py-24">
+      <div className={wrap}>
         <div data-reveal="">
           <p className={eyebrow}>Industrial-Grade Prep</p>
-          <h2 className={h2}>Why Our Floors Last</h2>
+          <h2 className="text-h2 mt-2 text-ink">Why Our Floors Last</h2>
         </div>
-        <ul className="mt-8 grid gap-4 md:grid-cols-2">
+        <ul className="mt-10 grid gap-5 md:grid-cols-2">
           {site.whyLast.map((w, i) => (
             <li
               key={w.text}
               data-reveal=""
               style={revealDelay(i * 80)}
-              className="flex items-center gap-4 rounded-xl border border-line bg-white p-5 font-semibold text-ink shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md"
+              className="hover-editorial flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 font-medium text-ink"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-[#b45309]">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sunken text-signal">
                 <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                   {icons[w.icon]}
                 </svg>
@@ -323,33 +306,35 @@ export function WhyLast() {
   );
 }
 
-/* ---------- 6. Finish options ---------- */
+/* ---------- 6. Finish options (Warm Paper Band) ---------- */
 export function Finishes() {
   return (
-    <section id="finishes" className={`${wrap} py-14 md:py-20`}>
-      <div data-reveal="">
-        <p className={eyebrow}>Custom Style</p>
-        <h2 className={h2}>Pick Your Finish</h2>
-      </div>
-      <div className="mt-8 grid gap-6 sm:grid-cols-3">
-        {site.finishes.map((f, i) => (
-          <article
-            key={f.key}
-            data-reveal=""
-            style={revealDelay(i * 100)}
-            className="group rounded-xl border border-line bg-white p-3.5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-amber-300 hover:shadow-lg"
-          >
-            <Photo img={site.images.finishes[f.key]} placeholder={`${f.name} finish`} sizes="(min-width: 640px) 320px, 100vw" />
-            <h3 className="mt-4 text-lg font-extrabold text-ink-strong">{f.name}</h3>
-            <p className="mt-1 text-sm text-muted">{f.line}</p>
-          </article>
-        ))}
+    <section id="finishes" className="bg-paper py-16 md:py-24">
+      <div className={wrap}>
+        <div data-reveal="">
+          <p className={eyebrow}>Custom Style</p>
+          <h2 className="text-h2 mt-2 text-ink">Pick Your Finish</h2>
+        </div>
+        <div className="mt-10 grid gap-6 sm:grid-cols-3">
+          {site.finishes.map((f, i) => (
+            <article
+              key={f.key}
+              data-reveal=""
+              style={revealDelay(i * 100)}
+              className="hover-editorial group rounded-2xl border border-line bg-surface p-4"
+            >
+              <Photo img={site.images.finishes[f.key]} placeholder={`${f.name} finish`} sizes="(min-width: 640px) 320px, 100vw" />
+              <h3 className="text-h3 mt-4 text-ink">{f.name}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{f.line}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
-/* ---------- 7. How it works ---------- */
+/* ---------- 7. How it works (Warm Parchment Band) ---------- */
 export function HowItWorks() {
   const steps = [
     { t: "Free quote", d: "We measure and check your slab." },
@@ -357,29 +342,29 @@ export function HowItWorks() {
     { t: `Park on it in ${site.cureTime}`, d: "Your new floor is cured and ready to use." },
   ];
   return (
-    <section className="border-y border-line bg-soft">
-      <div className={`${wrap} py-14 md:py-20`}>
+    <section className="border-y border-line bg-sunken py-16 md:py-24">
+      <div className={wrap}>
         <div data-reveal="">
           <p className={eyebrow}>Simple Process</p>
-          <h2 className={h2}>How It Works</h2>
+          <h2 className="text-h2 mt-2 text-ink">How It Works</h2>
         </div>
-        <ol className="relative mt-8 grid gap-5 md:grid-cols-3">
+        <ol className="relative mt-10 grid gap-5 md:grid-cols-3">
           {steps.map((s, i) => (
             <li
               key={i}
               data-reveal=""
               style={revealDelay(i * 100)}
-              className="flex gap-4 rounded-xl border border-line bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
+              className="hover-editorial flex gap-4 rounded-2xl border border-line bg-surface p-6"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#b45309] text-lg font-extrabold text-white shadow-sm" aria-hidden="true">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink font-display text-lg font-semibold text-paper" aria-hidden="true">
                 {i + 1}
               </span>
               <div>
-                <h3 className="text-lg font-bold text-ink-strong">
+                <h3 className="text-h3 text-ink">
                   <span className="sr-only">Step {i + 1}: </span>
                   {s.t}
                 </h3>
-                <p className="mt-1 text-sm text-muted">{s.d}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{s.d}</p>
               </div>
             </li>
           ))}
@@ -389,80 +374,81 @@ export function HowItWorks() {
   );
 }
 
-/* ---------- 8. Testimonials ---------- */
+/* ---------- 8. Testimonials (Warm Paper Band) ---------- */
 export function Reviews() {
   const hasUrl = site.googleReviewsUrl.startsWith("http");
   return (
-    <section id="reviews" className={`${wrap} py-14 md:py-20`}>
-      <div data-reveal="">
-        <p className={eyebrow}>Verified 5-Star Feedback</p>
-        <h2 className={h2}>What Homeowners Say</h2>
-      </div>
-      <div className="mt-8 grid gap-5 md:grid-cols-3">
-        {site.reviews.slice(3, 6).map((r, i) => (
-          <figure
-            key={i}
-            data-reveal=""
-            style={revealDelay(i * 100)}
-            className="flex flex-col justify-between rounded-xl border border-line bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-amber-300 hover:shadow-lg"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="flex items-center gap-0.5 text-[#f59e0b]" aria-label="5 out of 5 stars">
-                  {[0, 1, 2, 3, 4].map((s) => (
-                    <StarIcon key={s} />
-                  ))}
-                </span>
-                <GoogleGIcon className="h-4 w-4 shrink-0" />
+    <section id="reviews" className="bg-paper py-16 md:py-24">
+      <div className={wrap}>
+        <div data-reveal="">
+          <p className={eyebrow}>Verified 5-Star Feedback</p>
+          <h2 className="text-h2 mt-2 text-ink">What Homeowners Say</h2>
+        </div>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {site.reviews.slice(3, 6).map((r, i) => (
+            <figure
+              key={i}
+              data-reveal=""
+              style={revealDelay(i * 100)}
+              className="hover-editorial flex flex-col justify-between rounded-2xl border border-line bg-surface p-6"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-0.5 text-[#f59e0b]" aria-label="5 out of 5 stars">
+                    {[0, 1, 2, 3, 4].map((s) => (
+                      <StarIcon key={s} />
+                    ))}
+                  </span>
+                  <GoogleGIcon className="h-4 w-4 shrink-0" />
+                </div>
+                <blockquote className="mt-4 text-[15px] leading-relaxed text-ink">&ldquo;{r.quote}&rdquo;</blockquote>
               </div>
-              <blockquote className="mt-4 text-sm leading-relaxed text-ink">&ldquo;{r.quote}&rdquo;</blockquote>
-            </div>
-            <figcaption className="mt-5 border-t border-line pt-3 text-sm">
-              <span className="font-bold text-ink-strong">{r.name}</span>{" "}
-              <span className="text-muted">· {r.area}</span>
-            </figcaption>
-          </figure>
-        ))}
+              <figcaption className="mt-5 border-t border-line pt-3.5 text-sm">
+                <span className="font-semibold text-ink">{r.name}</span>{" "}
+                <span className="text-muted">· {r.area}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="mt-9" data-reveal="">
+          {hasUrl ? (
+            <a
+              href={site.googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover-editorial inline-flex items-center gap-2.5 rounded-[10px] border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink"
+            >
+              <GoogleGIcon className="h-4 w-4" />
+              Read all {site.reviewCount ? `${site.reviewCount} ` : ""}Google reviews →
+            </a>
+          ) : (
+            <span className="font-semibold text-ink">Read our Google reviews → {site.googleReviewsUrl}</span>
+          )}
+        </p>
       </div>
-      <p className="mt-8" data-reveal="">
-        {hasUrl ? (
-          <a
-            href={site.googleReviewsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-line bg-white px-5 py-2.5 text-sm font-bold text-ink shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-ink/30 hover:shadow-md"
-          >
-            <GoogleGIcon className="h-4 w-4" />
-            Read all {site.reviewCount ? `${site.reviewCount} ` : ""}Google reviews →
-          </a>
-        ) : (
-          <span className="font-bold text-ink">Read our Google reviews → {site.googleReviewsUrl}</span>
-        )}
-      </p>
     </section>
   );
 }
 
-/* ---------- 9. Final CTA band ---------- */
+/* ---------- 9. Final CTA band (High-Contrast Deep Ink Band) ---------- */
 export function FinalCta() {
   return (
-    <section className="relative overflow-hidden bg-[#232323] text-white">
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(217,119,6,0.25),transparent_55%)]"
-        aria-hidden="true"
-      />
-      <div data-reveal="" className={`${wrap} relative flex flex-col items-center gap-6 py-16 text-center md:py-20`}>
-        <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-amber-400">
+    <section className="bg-[#0e1a2b] text-paper">
+      <div data-reveal="" className={`${wrap} flex flex-col items-center gap-6 py-20 text-center md:py-28`}>
+        <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#f0a46d]">
           Free On-Site Estimate · {site.warranty} Warranty
         </p>
-        <h2 className="max-w-2xl text-3xl font-extrabold tracking-tight text-white md:text-4xl">
+        <h2 className="text-h2 max-w-2xl text-paper">
           {site.finalCta}
         </h2>
-        <div className="grid w-full max-w-md grid-cols-1 gap-3 sm:grid-cols-2">
+        <p className="max-w-xl text-base text-[#b8c2cf]">
+          Diamond-ground prep, {site.installTime} polyaspartic installation, and a {site.warranty} guarantee across {site.serviceArea}.
+        </p>
+        <div className="mt-2 grid w-full max-w-md grid-cols-1 gap-3 sm:grid-cols-2">
           <CallLink location="final_cta" label="Call Now" className={`${btnPrimary} w-full px-5`} />
           <a
             href="#quote"
-            className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-white/75 bg-white/10 px-5 text-base font-bold text-white backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white/20 active:translate-y-0"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-[10px] bg-surface px-5 text-[15px] font-semibold text-ink transition duration-200 hover:-translate-y-0.5 hover:bg-paper hover:shadow-md active:translate-y-0"
           >
             Get Free Quote
           </a>
@@ -472,54 +458,56 @@ export function FinalCta() {
   );
 }
 
-/* ---------- 10. FAQ ---------- */
+/* ---------- 10. FAQ (Warm Paper Band) ---------- */
 export function Faq() {
   return (
-    <section id="faq" className={`${wrap} max-w-3xl py-14 md:py-20`}>
-      <div data-reveal="">
-        <p className={eyebrow}>Common Questions</p>
-        <h2 className={h2}>Questions</h2>
-      </div>
-      <div className="mt-8 space-y-3">
-        {faqs.map((f, i) => (
-          <details
-            key={f.q}
-            data-reveal=""
-            style={revealDelay(i * 60)}
-            className="group rounded-xl border border-line bg-white px-5 transition duration-200 hover:border-amber-300/80 hover:shadow-sm"
-          >
-            <summary className="flex min-h-14 items-center justify-between gap-4 py-3.5 font-bold text-ink-strong">
-              {f.q}
-              <span aria-hidden="true" className="faq-sign flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-soft text-xl leading-none text-[#b45309]">
-                +
-              </span>
-            </summary>
-            <p className="pb-4 text-sm leading-relaxed text-muted">{f.a}</p>
-          </details>
-        ))}
+    <section id="faq" className="bg-paper py-16 md:py-24">
+      <div className={`${wrap} max-w-3xl`}>
+        <div data-reveal="">
+          <p className={eyebrow}>Common Questions</p>
+          <h2 className="text-h2 mt-2 text-ink">Questions</h2>
+        </div>
+        <div className="mt-9 space-y-3">
+          {faqs.map((f, i) => (
+            <details
+              key={f.q}
+              data-reveal=""
+              style={revealDelay(i * 60)}
+              className="group rounded-2xl border border-line bg-surface px-6 transition duration-200 hover:border-line-strong/60"
+            >
+              <summary className="flex min-h-16 items-center justify-between gap-4 py-4 font-display text-lg font-medium text-ink">
+                {f.q}
+                <span aria-hidden="true" className="faq-sign flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sunken font-sans text-xl leading-none text-signal">
+                  +
+                </span>
+              </summary>
+              <p className="pb-5 text-[15px] leading-relaxed text-muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
-/* ---------- 11. Footer ---------- */
+/* ---------- 11. Footer (Warm Parchment Band) ---------- */
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#1a1a1a] text-white/75">
-      <div className={`${wrap} flex flex-col justify-between gap-4 py-10 text-sm sm:flex-row sm:items-center`}>
+    <footer className="border-t border-line bg-sunken text-muted">
+      <div className={`${wrap} flex flex-col justify-between gap-4 py-12 text-sm sm:flex-row sm:items-center`}>
         <div className="space-y-1">
-          <p className="text-base font-bold text-white">{site.businessName}</p>
+          <p className="font-display text-lg font-semibold text-ink">{site.businessName}</p>
           <p>CSLB #{site.cslbNumber} · Serving {site.serviceArea}</p>
         </div>
         <div className="space-y-1 sm:text-right">
           <p>
-            <a href={site.phoneHref} data-location="footer" className="font-bold text-amber-400 underline hover:text-amber-300">
+            <a href={site.phoneHref} data-location="footer" className="font-semibold text-signal underline hover:text-ink">
               {site.phoneDisplay}
             </a>
           </p>
           <p>
             © {new Date().getFullYear()} {site.businessName} ·{" "}
-            <a href="/privacy" className="underline hover:text-white">Privacy Policy</a>
+            <a href="/privacy" className="underline hover:text-ink">Privacy Policy</a>
           </p>
         </div>
       </div>

@@ -2,11 +2,11 @@ import Image from "next/image";
 import type { ImageAsset } from "@/site.config";
 import { site } from "@/site.config";
 
-/** Buttons: accent background with #111827 text (AA contrast); secondary is white with a crisp border. */
+/** Editorial buttons: burnt signal orange with crisp inset shadow; secondary is pure white with warm stone border. */
 export const btnPrimary =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent px-5 text-base font-bold text-ink-strong shadow-sm transition duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:translate-y-0";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-signal px-5 text-[15px] font-semibold text-white shadow-[inset_0_-1px_0_rgb(0_0_0/0.15)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#964008] hover:shadow-md active:translate-y-0";
 export const btnSecondary =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-ink/20 bg-white px-5 text-base font-bold text-ink shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-ink/40 hover:bg-soft hover:shadow-md active:translate-y-0";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-line-strong/40 bg-surface px-5 text-[15px] font-semibold text-ink transition duration-200 hover:-translate-y-0.5 hover:border-ink/40 hover:bg-sunken active:translate-y-0";
 
 export function PhoneIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -49,7 +49,7 @@ export function Photo({
   className?: string;
 }) {
   return (
-    <div className={`relative w-full overflow-hidden rounded-lg border border-line bg-soft ${aspect} ${className}`}>
+    <div className={`relative w-full overflow-hidden rounded-xl border border-line bg-sunken ${aspect} ${className}`}>
       {img ? (
         <Image
           src={img.src}

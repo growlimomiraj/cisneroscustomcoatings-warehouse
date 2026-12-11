@@ -1,9 +1,22 @@
 import type { Metadata, Viewport } from "next";
+import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import { site } from "@/site.config";
 import Tracking from "@/components/Tracking";
 
-// System font stack only (no web-font request).
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-display",
+  axes: ["opsz", "SOFT"],
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.siteUrl),
   robots: site.noindex ? { index: false, follow: false } : { index: true, follow: true },
@@ -12,13 +25,18 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#232323",
+  themeColor: "#0e1a2b",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" id="top" style={{ ["--accent" as string]: site.brandAccent }}>
-      <body className="bg-white text-ink antialiased">
+    <html
+      lang="en"
+      id="top"
+      className={`${fraunces.variable} ${inter.variable}`}
+      style={{ ["--accent" as string]: site.brandAccent }}
+    >
+      <body className="bg-paper text-ink antialiased">
         {children}
         <Tracking />
       </body>

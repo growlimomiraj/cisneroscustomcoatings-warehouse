@@ -1,14 +1,20 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ink: #1f2937;
-  --color-ink-strong: #111827;
-  --color-muted: #4b5563;
-  --color-line: #e5e7eb;
-  --color-soft: #f8fafc;
+  --color-paper: #faf8f4;
+  --color-sunken: #f2eee6;
+  --color-surface: #ffffff;
+  --color-ink: #0e1a2b;
+  --color-ink-strong: #0e1a2b;
+  --color-muted: #4a5568;
+  --color-line: #e3ddd2;
+  --color-line-strong: #857d71;
+  --color-soft: #f2eee6;
+  --color-signal: #ae4c0b;
   --color-accent: var(--accent);
   --color-danger: #b91c1c;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html {
@@ -19,8 +25,62 @@ html {
 
 body {
   font-family: var(--font-sans);
-  line-height: 1.55;
+  font-size: clamp(1rem, 0.976rem + 0.109vw, 1.0625rem);
+  line-height: 1.65;
+  font-feature-settings: "cv11", "ss01";
+  background-color: #faf8f4;
+  color: #0e1a2b;
   overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72, "SOFT" 0;
+  text-wrap: balance;
+}
+
+.text-display {
+  font-size: clamp(2.35rem, 1.65rem + 3vw, 3.75rem);
+  font-weight: 560;
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+}
+
+.text-h2 {
+  font-size: clamp(1.75rem, 1.489rem + 1.159vw, 2.375rem);
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.text-h3 {
+  font-size: clamp(1.25rem, 1.18rem + 0.3vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
+.shadow-editorial {
+  box-shadow:
+    0 1px 2px rgb(14 26 43 / 0.05),
+    0 12px 32px -16px rgb(14 26 43 / 0.18);
+}
+
+.hover-editorial {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.hover-editorial:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 2px 4px rgb(14 26 43 / 0.06),
+    0 12px 32px rgb(14 26 43 / 0.1);
 }
 
 summary::-webkit-details-marker {
@@ -38,7 +98,7 @@ details[open] .faq-sign {
 }
 
 :focus-visible {
-  outline: 3px solid #d97706;
+  outline: 3px solid #ae4c0b;
   outline-offset: 2px;
 }
 

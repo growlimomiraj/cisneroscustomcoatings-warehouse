@@ -2,8 +2,8 @@ import { site } from "@/site.config";
 import { btnPrimary } from "./ui";
 
 const field =
-  "block w-full min-h-12 rounded-lg border border-gray-300 bg-white px-3.5 text-base text-ink transition duration-150 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25";
-const label = "mb-1 block text-sm font-semibold text-ink";
+  "block w-full min-h-12 rounded-[6px] border border-line-strong/70 bg-surface px-3.5 text-[15px] text-ink transition duration-150 placeholder:text-muted/65 focus:border-signal focus:outline-none focus:ring-2 focus:ring-signal/20";
+const label = "mb-1.5 block text-sm font-medium text-ink";
 
 /**
  * Plain HTML form: no React, no client JS. Posts to /api/leads, which redirects (303) to the
@@ -15,22 +15,20 @@ export default function QuoteForm() {
     <form
       action="/api/leads"
       method="post"
-      className="relative overflow-hidden rounded-2xl border border-white/20 bg-white p-5 text-ink shadow-2xl md:p-7"
+      className="shadow-editorial relative overflow-hidden rounded-2xl border border-line bg-surface p-6 text-ink md:p-7"
     >
-      <div className="absolute inset-x-0 top-0 h-1.5 bg-accent" aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 h-1 bg-signal" aria-hidden="true" />
 
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-ink-strong">Get Your Free Quote</h2>
-          <p className="mt-0.5 text-sm text-muted">Free on-site estimate · No obligation</p>
-        </div>
+      <div>
+        <h2 className="text-h3 text-ink">Get Your Free Quote</h2>
+        <p className="mt-1 text-sm text-muted">Free on-site estimate · No obligation</p>
       </div>
 
-      <p id="form-error" hidden className="mt-3 rounded-lg border border-danger bg-red-50 px-3 py-2 text-sm font-semibold text-danger" role="alert">
+      <p id="form-error" hidden className="mt-3 rounded-[6px] border border-danger bg-red-50 px-3 py-2 text-sm font-medium text-danger" role="alert">
         Something went wrong. Please check your details or call us.
       </p>
 
-      <div className="mt-4 grid gap-3.5">
+      <div className="mt-5 grid gap-3.5">
         <div>
           <label htmlFor="name" className={label}>Name</label>
           <input id="name" name="name" type="text" autoComplete="name" placeholder="Your full name" required minLength={2} maxLength={120} className={field} />
@@ -73,12 +71,12 @@ export default function QuoteForm() {
       <input type="hidden" name="utm_medium" />
       <input type="hidden" name="utm_campaign" />
 
-      <button type="submit" className={`${btnPrimary} mt-5 w-full py-3.5 text-lg`}>
+      <button type="submit" className={`${btnPrimary} mt-5 w-full py-3 text-base`}>
         Get My Free Quote
       </button>
       <p className="mt-3 text-center text-xs leading-relaxed text-muted">
         By submitting, you agree to be contacted about your quote. See our{" "}
-        <a href="/privacy" className="font-semibold text-ink underline hover:text-ink-strong">Privacy Policy</a>.
+        <a href="/privacy" className="font-medium text-ink underline hover:text-signal">Privacy Policy</a>.
       </p>
     </form>
   );
