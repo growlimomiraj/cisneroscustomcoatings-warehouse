@@ -57,6 +57,22 @@ export function Hero() {
       ) : null}
       <div className={`${wrap} relative grid gap-10 py-12 md:py-20 lg:grid-cols-[1.12fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-14`}>
         <div className="text-paper lg:col-start-1 lg:row-start-1">
+          <div className="animate-hero mb-4">
+            {hasReviewsUrl ? (
+              <a
+                href={site.googleReviewsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 rounded-xl border border-line bg-surface px-4 py-2 text-ink shadow-md transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+              >
+                {ratingBadgeContent}
+              </a>
+            ) : (
+              <div className="inline-flex items-center gap-2.5 rounded-xl border border-line bg-surface px-4 py-2 text-ink shadow-md">
+                {ratingBadgeContent}
+              </div>
+            )}
+          </div>
           <div className="animate-hero inline-flex items-center gap-2 rounded-full border border-paper/20 bg-paper/10 px-3.5 py-1.5 text-[13px] font-medium tracking-[0.04em] text-paper/95">
             <span className="h-2 w-2 rounded-full bg-[#f0a46d]" aria-hidden="true" />
             {site.installTime} Polyaspartic Installation · CSLB #{site.cslbNumber}
@@ -89,37 +105,18 @@ export function Hero() {
             ))}
           </ul>
 
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <CallLink
-                location="hero"
-                label="Call Now"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-signal px-6 text-[15px] font-semibold text-white shadow-[inset_0_-1px_0_rgb(0_0_0/0.15)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#964008] hover:shadow-lg active:translate-y-0"
-              />
-              <a
-                href="#quote"
-                className="inline-flex min-h-12 items-center justify-center rounded-[10px] border border-paper/50 bg-[#0e1a2b]/55 px-6 text-[15px] font-semibold text-paper transition duration-200 hover:-translate-y-0.5 hover:border-paper hover:bg-paper/10 active:translate-y-0"
-              >
-                Get Quote
-              </a>
-            </div>
-
-            <div>
-              {hasReviewsUrl ? (
-                <a
-                  href={site.googleReviewsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-xl border border-line bg-surface px-4 py-2.5 text-ink shadow-md transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
-                >
-                  {ratingBadgeContent}
-                </a>
-              ) : (
-                <div className="inline-flex items-center gap-2.5 rounded-xl border border-line bg-surface px-4 py-2.5 text-ink shadow-md">
-                  {ratingBadgeContent}
-                </div>
-              )}
-            </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <CallLink
+              location="hero"
+              label="Call Now"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-signal px-6 text-[15px] font-semibold text-white shadow-[inset_0_-1px_0_rgb(0_0_0/0.15)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#964008] hover:shadow-lg active:translate-y-0"
+            />
+            <a
+              href="#quote"
+              className="inline-flex min-h-12 items-center justify-center rounded-[10px] border border-paper/50 bg-[#0e1a2b]/55 px-6 text-[15px] font-semibold text-paper transition duration-200 hover:-translate-y-0.5 hover:border-paper hover:bg-paper/10 active:translate-y-0"
+            >
+              Get Quote
+            </a>
           </div>
         </div>
       </div>
