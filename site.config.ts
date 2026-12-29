@@ -75,7 +75,7 @@ export const site = {
 
   // ---------- Copy ----------
   hero: {
-    h1: "Your Garage Floor, Finished Like a Showroom",
+    h1: "Epoxy Garage Floor Bakersfield, Finished Like a Showroom",
     sub: "Chip-resistant, hot-tire-resistant, easy to clean.", // + " Installed in {installTime}."
   },
 
