@@ -15,9 +15,6 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 828, 1080, 1280, 1920],
     imageSizes: [160, 320, 480],
   },
-  async redirects() {
-    return [{ source: "/", destination: "/garage-epoxy", permanent: false }];
-  },
 };
 
 export default nextConfig;

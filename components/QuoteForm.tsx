@@ -1,4 +1,4 @@
-import { site } from "@/site.config";
+import { site, basePath } from "@/site.config";
 import { btnPrimary } from "./ui";
 
 const field =
@@ -13,7 +13,7 @@ const label = "mb-1.5 block text-sm font-medium text-ink";
 export default function QuoteForm() {
   return (
     <form
-      action="/api/leads"
+      action={`${basePath}/api/leads`}
       method="post"
       className="shadow-editorial relative overflow-hidden rounded-2xl border border-line bg-surface p-6 text-ink md:p-7"
     >
@@ -76,7 +76,7 @@ export default function QuoteForm() {
       </button>
       <p className="mt-3 text-center text-xs leading-relaxed text-muted">
         By submitting, you agree to be contacted about your quote. See our{" "}
-        <a href="/privacy" className="font-medium text-ink underline hover:text-signal">Privacy Policy</a>.
+        <a href={`${basePath}/privacy`} className="font-medium text-ink underline hover:text-signal">Privacy Policy</a>.
       </p>
     </form>
   );

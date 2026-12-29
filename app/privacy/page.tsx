@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/site.config";
+import { site, basePath } from "@/site.config";
 import Header from "@/components/Header";
 import { Footer } from "@/components/Sections";
 
@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: `Privacy Policy | ${site.businessName}`,
   description: `How ${site.businessName} handles information you send through this website.`,
-  alternates: { canonical: "/privacy" },
+  alternates: { canonical: `${basePath}/privacy` },
 };
 
 const h2 = "pt-3 text-xl font-bold";

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import { site, faqs } from "@/site.config";
+import { site, faqs, basePath } from "@/site.config";
 import QuoteForm from "./QuoteForm";
 import { CallLink, CheckIcon, Photo, btnPrimary } from "./ui";
 
@@ -500,7 +500,7 @@ export function Footer() {
           </p>
           <p>
             © {new Date().getFullYear()} {site.businessName} ·{" "}
-            <a href="/privacy" className="underline hover:text-ink">Privacy Policy</a>
+            <a href={`${basePath}/privacy`} className="underline hover:text-ink">Privacy Policy</a>
           </p>
         </div>
       </div>

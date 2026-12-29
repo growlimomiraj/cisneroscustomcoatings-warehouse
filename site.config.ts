@@ -17,6 +17,13 @@ export const photo = (file: string, width: number, height: number, alt: string):
   alt,
 });
 
+/**
+ * Mount path when the app runs under a path of the main domain (Webflow Cloud), e.g. "/garage-epoxy".
+ * Set NEXT_PUBLIC_BASE_PATH in the Webflow Cloud environment to the mount path. Empty locally and on Vercel.
+ * Next.js prefixes <Link>, next/image and redirect() by itself; plain <a href>, <form action> and fetch() need this.
+ */
+export const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
+
 export const site = {
   // ---------- Business ----------
   // Facts below come from the client's own website (cisneroscustomcoatings.com).
@@ -43,8 +50,8 @@ export const site = {
 
   // ---------- Tracking / deploy ----------
   gtmId: "", // {{GTM_ID}} e.g. "GTM-XXXXXXX" — GTM loads only when set
-  siteUrl: "https://www.example.com", // production domain (used for canonical + schema)
-  route: "/garage-epoxy",
+  siteUrl: "https://www.cisneroscustomcoatings.com", // production domain (used for canonical + schema)
+  route: basePath, // the page is the app root; the mount path supplies "/garage-epoxy"
   /** Paid-traffic page: keep true (noindex). */
   noindex: true,
   privacyLastUpdated: "December 10, 2026",

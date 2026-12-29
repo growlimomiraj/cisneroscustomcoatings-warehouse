@@ -11,8 +11,8 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: metaTitle,
   description: metaDescription,
-  alternates: { canonical: site.route },
-  openGraph: { title: metaTitle, description: metaDescription, url: site.route, type: "website" },
+  alternates: { canonical: site.route || "/" },
+  openGraph: { title: metaTitle, description: metaDescription, url: site.route || "/", type: "website" },
 };
 
 export default function GarageEpoxyPage() {

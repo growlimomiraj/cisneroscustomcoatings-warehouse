@@ -7,7 +7,7 @@ export default function Header({ showCall = true }: { showCall?: boolean }) {
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#232323]/95 backdrop-blur-md shadow-[0_1px_0_rgb(14_26_43/0.12)]">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
-        <a href={site.route} className="shrink-0 transition-opacity duration-200 hover:opacity-90">
+        <a href={site.route || "/"} className="shrink-0 transition-opacity duration-200 hover:opacity-90">
           {site.logo ? (
             <Image
               src={site.logo.src}
