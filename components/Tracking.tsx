@@ -21,6 +21,13 @@ ${site.gtmId ? `function g(){w.dataLayer.push({"gtm.start":Date.now(),event:"gtm
 g();` : ""}
 })();`;
 
+/**
+ * Google's automatic form tracking sends "gtm.formSubmit" on every submit ATTEMPT (even "Continue" on a two-step form),
+ * which the Form conversion tag in GTM-P6T893SF would count as a lead. Rename those to "form_attempt" so only our own
+ * push on the thank-you page (marked lead:true) counts.
+ */
+const guardScript = `(function(){var w=window,n=0,t=setInterval(function(){var g=w.google_tag_manager,dl=w.dataLayer;if(g&&g["GTM-P6T893SF"]&&dl){clearInterval(t);var p=dl.push;dl.push=function(){var a=[].slice.call(arguments).map(function(x){return x&&x.event==="gtm.formSubmit"&&!x.lead?Object.assign({},x,{event:"form_attempt"}):x});return p.apply(dl,a)}}else if(++n>300)clearInterval(t)},100)})();`.replace("GTM-P6T893SF", site.gtmId);
+
 export default function Tracking() {
-  return <script dangerouslySetInnerHTML={{ __html: script }} />;
+  return <script dangerouslySetInnerHTML={{ __html: script + (site.gtmId ? guardScript : "") }} />;
 }

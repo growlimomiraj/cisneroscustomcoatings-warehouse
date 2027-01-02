@@ -31,7 +31,7 @@ export default function ThankYouPage() {
       <Footer />
       <script
         dangerouslySetInnerHTML={{
-          __html: `window.dataLayer=window.dataLayer||[];(function(){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(n&&n.type!=="navigate")return;document.addEventListener("DOMContentLoaded",function(){window.dataLayer.push({event:"lead_form_submit",service:"garage"});window.dataLayer.push({event:"gtm.formSubmit"});});})();`,
+          __html: `window.dataLayer=window.dataLayer||[];(function(){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(n&&n.type!=="navigate")return;document.addEventListener("DOMContentLoaded",function(){window.dataLayer.push({event:"lead_form_submit",service:"garage"});window.dataLayer.push({event:"gtm.formSubmit",lead:true});});})();`,
         }}
       />
     </>
