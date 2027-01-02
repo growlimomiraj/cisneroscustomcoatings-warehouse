@@ -49,7 +49,7 @@ export const site = {
   brandAccent: "#D97706",
 
   // ---------- Tracking / deploy ----------
-  gtmId: "", // {{GTM_ID}} e.g. "GTM-XXXXXXX" — GTM loads only when set
+  gtmId: "GTM-P6T893SF", // same container as the main website
   siteUrl: "https://www.cisneroscustomcoatings.com", // production domain (used for canonical + schema)
   route: basePath, // the page is the app root; the mount path supplies "/garage-epoxy"
   /** Paid-traffic page: keep true (noindex). */

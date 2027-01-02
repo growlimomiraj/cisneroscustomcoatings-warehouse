@@ -11,7 +11,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Google Ads conversion page. Pushes lead_form_submit (only reached after a successful submit). */
+/**
+ * Google Ads conversion page (only reached after a successful submit).
+ * `lead_form_submit` is our own event name. `gtm.formSubmit` is the event the Form conversion tag in
+ * GTM-P6T893SF listens for. Skipped on reload/back so one lead is counted once.
+ * Waits for DOMContentLoaded so Tag Manager has started first.
+ */
 export default function ThankYouPage() {
   return (
     <>
@@ -26,7 +31,7 @@ export default function ThankYouPage() {
       <Footer />
       <script
         dangerouslySetInnerHTML={{
-          __html: `window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"lead_form_submit",service:"garage"});`,
+          __html: `window.dataLayer=window.dataLayer||[];(function(){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(n&&n.type!=="navigate")return;document.addEventListener("DOMContentLoaded",function(){window.dataLayer.push({event:"lead_form_submit",service:"garage"});window.dataLayer.push({event:"gtm.formSubmit"});});})();`,
         }}
       />
     </>

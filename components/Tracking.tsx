@@ -5,7 +5,7 @@ import { site } from "@/site.config";
  * - Saves gclid / UTM params from the URL into sessionStorage and fills the form's hidden fields.
  * - Pushes `phone_click` to dataLayer for every tel: link (with a `location` from data-location).
  * - Shows the form error box after a failed submit (?error=1).
- * - Loads GTM only after the page has loaded and the browser is idle (same as next/script lazyOnload).
+ * - Loads GTM (async) straight away, so its tel: link trigger is listening before the first tap on "Call".
  * `lead_form_submit` is pushed on the thank-you page, so it only fires for real, successful leads.
  */
 const KEYS = ["gclid", "utm_source", "utm_medium", "utm_campaign"];
@@ -18,7 +18,7 @@ if(p.get("error")){var b=d.getElementById("form-error");if(b)b.hidden=false;}
 d.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="tel:"]');
 if(a)w.dataLayer.push({event:"phone_click",location:a.getAttribute("data-location")||""});},true);
 ${site.gtmId ? `function g(){w.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});var s=d.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=${site.gtmId}";d.head.appendChild(s);}
-function l(){(w.requestIdleCallback||setTimeout)(g);}if(d.readyState==="complete")l();else w.addEventListener("load",l);` : ""}
+g();` : ""}
 })();`;
 
 export default function Tracking() {
